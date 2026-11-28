@@ -62,3 +62,6 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;bord
 .path li{margin:3px 0;font-size:14px}.path b{font-family:ui-monospace,Menlo,monospace}
 .neg{color:var(--bad)}.pos{color:var(--ok)}
 pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;max-height:260px;overflow:auto}
+
+.issues{margin:6px 0;padding-left:20px}.issues li{margin:4px 0;font-size:14px}.issues.bad li{color:var(--bad)}.issues.warn li{color:var(--warn)}
+input[type=file]{padding:8px}
