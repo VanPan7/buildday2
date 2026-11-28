@@ -200,14 +200,14 @@
       'Decision-making': clamp((parts.loc / P.answer) * 0.6 + (parts.time / P.timeMax) * 0.4)
     };
 
-    const foundIds = key.filter(k => k.status === 'found').map(k => k.id);
-    const trapStat = id => (traps.find(t => t.id === id) || {}).status;
+    const foundKeys = key.filter(k => k.status === 'found');
+    const supportFound = foundKeys.filter(k => (sc.pages.find(p => p.id === k.id) || {}).supports).length;
     const badges = [];
-    if (locStatus === 'correct' && foundIds.includes('bus-op') && foundIds.includes('retirement')) badges.push({ icon: '🧭', name: 'Pattern Spotter', desc: 'Linked the bus report to his old workplace.' });
-    if (foundIds.length === key.length) badges.push({ icon: '🧩', name: 'Full Picture', desc: 'Found every key lead.' });
-    if (trapStat('hoax') === 'discounted') badges.push({ icon: '🛡️', name: 'Hoax Buster', desc: 'Discounted the Mill Lane hoax.' });
-    if (cps.every(c => c.verdict === 'correct')) badges.push({ icon: '📘', name: 'By the Book', desc: 'Handled every procedural check correctly.' });
-    if (locStatus === 'correct' && g.clock < hm('19:30')) badges.push({ icon: '⚡', name: 'Speed Runner', desc: 'Right answer before 19:30.' });
+    if (locStatus === 'correct' && supportFound >= 2) badges.push({ icon: '🧭', name: 'Pattern Spotter', desc: 'Linked several leads into one supported conclusion.' });
+    if (foundKeys.length === key.length && key.length) badges.push({ icon: '🧩', name: 'Full Picture', desc: 'Found every key lead.' });
+    if (traps.length && !traps.some(t => t.status === 'pursued') && traps.some(t => t.status === 'discounted')) badges.push({ icon: '🛡️', name: 'Hoax Buster', desc: 'Discounted false leads without chasing any.' });
+    if (cps.length && cps.every(c => c.verdict === 'correct')) badges.push({ icon: '📘', name: 'By the Book', desc: 'Handled every procedural check correctly.' });
+    if (locStatus === 'correct' && (g.clock - g.start) <= 0.45 * (g.end - g.start)) badges.push({ icon: '⚡', name: 'Speed Runner', desc: 'Right answer in under half the time.' });
     if (g.hints === 0 && !traps.some(t => t.status === 'pursued')) badges.push({ icon: '🧼', name: 'Clean Hands', desc: 'No hints and no false leads pursued.' });
 
     return { total, max, band, parts, key, traps, cps, skills, badges, hints: g.hints, minutes: g.clock - g.start, loc: { rec: g.recommendation, status: locStatus, answer: sc.answer, near: sc.near, pts: parts.loc } };
