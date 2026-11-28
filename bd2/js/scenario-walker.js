@@ -3,6 +3,7 @@
 (function () {
   window.TB_SCENARIOS = window.TB_SCENARIOS || {};
   window.TB_SCENARIOS.walker = {
+    schemaVersion: 1,
     id: 'walker',
     title: 'The Late Shift',
     tagline: 'A 78-year-old man with dementia has not come home. It is getting dark.',
